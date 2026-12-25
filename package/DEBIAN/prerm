@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+PLIST="/Library/LaunchDaemons/com.skeuoproxy.core.plist"
+CORE_BIN="/usr/libexec/skeuoproxy-core"
+
+# Ask daemon to restore system proxy settings cleanly before stopping.
+if [ -x "$CORE_BIN" ]; then
+    "$CORE_BIN" --disable-system-proxy >/dev/null 2>&1 || true
+fi
+
+if [ -f "$PLIST" ]; then
+    launchctl unload -w "$PLIST" >/dev/null 2>&1 || true
+fi
+
+if [ "$1" = "remove" ] && command -v uicache >/dev/null 2>&1; then
+    su mobile -c uicache >/dev/null 2>&1 || uicache >/dev/null 2>&1 || true
+fi
+
+exit 0

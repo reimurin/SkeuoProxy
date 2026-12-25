@@ -1,0 +1,22 @@
+# Portable local tools (Windows)
+.tools/
+
+# Build & packaging outputs
+build/
+core/target/
+*.deb
+*.ipa
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.user
+.vscode/
+
+# Secrets / device-specific data (never commit)
+*.key
+*.pem
+*.shsh*
+*login*.txt
+config.local.json

@@ -1,0 +1,11 @@
+# Cross-compilation template for ARMv7 iOS 6 via Theos / cctools.
+# Uses rsproxy sparse mirror for fast crates.io downloads inside Ubuntu VM.
+
+[source.crates-io]
+replace-with = 'rsproxy-sparse'
+
+[source.rsproxy-sparse]
+registry = "sparse+https://rsproxy.cn/index/"
+
+[env]
+IPHONEOS_DEPLOYMENT_TARGET = "6.0"

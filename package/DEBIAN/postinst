@@ -1,0 +1,28 @@
+#!/bin/sh
+set -e
+
+PLIST="/Library/LaunchDaemons/com.skeuoproxy.core.plist"
+CORE_BIN="/usr/libexec/skeuoproxy-core"
+APP_BIN="/Applications/SkeuoProxy.app/SkeuoProxy"
+
+if [ -f "$CORE_BIN" ] && [ -f "$PLIST" ]; then
+    chown root:wheel "$CORE_BIN"
+    chmod 0755 "$CORE_BIN"
+    chown root:wheel "$PLIST"
+    chmod 0644 "$PLIST"
+    launchctl unload "$PLIST" >/dev/null 2>&1 || true
+    launchctl load -w "$PLIST" >/dev/null 2>&1 || true
+fi
+
+if [ -f "$APP_BIN" ]; then
+    chown root:admin "$APP_BIN"
+    chmod 0755 "$APP_BIN"
+fi
+
+# Refresh SpringBoard icon cache so SkeuoProxy appears on the home screen.
+if command -v uicache >/dev/null 2>&1; then
+    su mobile -c uicache >/dev/null 2>&1 || uicache >/dev/null 2>&1 || true
+fi
+
+echo "SkeuoProxy installed. Respring if the icon does not appear immediately."
+exit 0

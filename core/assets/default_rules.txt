@@ -1,0 +1,22 @@
+# Default region/IP-based routing rules for SkeuoProxy.
+# Only 3 minimal groups out of the box: Selected Node, DIRECT, Others.
+# Domestic Chinese IPv4 addresses are matched via the bundled merged table
+# in core/assets/cn_ipv4.txt (4,744 disjoint ranges, O(log N) binary search).
+# Import any Clash YAML `rules:` block or add custom rules/groups inside the app.
+
+# Local / private networks -> DIRECT
+IP-CIDR,127.0.0.0/8,DIRECT
+IP-CIDR,10.0.0.0/8,DIRECT
+IP-CIDR,172.16.0.0/12,DIRECT
+IP-CIDR,192.168.0.0/16,DIRECT
+IP-CIDR,169.254.0.0/16,DIRECT
+IP-CIDR,100.64.0.0/10,DIRECT
+IP-CIDR6,::1/128,DIRECT
+IP-CIDR6,fc00::/7,DIRECT
+IP-CIDR6,fe80::/10,DIRECT
+
+# Minimal country TLD rule (extend freely in the app)
+DOMAIN-SUFFIX,cn,DIRECT
+
+# Fallback -> Others (routes to Selected Node by default)
+MATCH,Others

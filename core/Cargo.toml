@@ -1,0 +1,26 @@
+[package]
+name = "skeuoproxy-core"
+version = "1.0.0"
+edition = "2021"
+description = "Lightweight proxy daemon for jailbroken iOS 6 (ARMv7): VLESS, Reality, Shadowsocks, ShadowsocksR"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+# 100% pure-Rust crypto crates (no C OpenSSL/ring/aws-lc-rs dependency)
+# so 32-bit ARMv7 iOS 6 cross-compilation stays clean, tiny, and predictable.
+aes = "0.8"
+aes-gcm = "0.10"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+hmac = "0.12"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+x25519-dalek = { version = "2", default-features = false, features = ["static_secrets"] }
+ml-kem = { version = "0.2.1", default-features = false, features = ["deterministic"] }

@@ -1,0 +1,21 @@
+{
+  "arch": "arm",
+  "data-layout": "e-m:o-p:32:32-Fi8-i64:64-v128:64:128-a:0:32-n32-S64",
+  "dynamic-linking": true,
+  "env": "",
+  "executables": true,
+  "features": "+v7,+vfp4,+neon,+thumb2",
+  "frame-pointer": "non-leaf",
+  "has-rpath": true,
+  "llvm-target": "armv7s-apple-ios6.0.0",
+  "max-atomic-width": 64,
+  "os": "ios",
+  "panic-strategy": "abort",
+  "position-independent-executables": true,
+  "relocation-model": "pic",
+  "target-endian": "little",
+  "target-family": ["unix"],
+  "target-mcount": "\u0001mcount",
+  "target-pointer-width": "32",
+  "vendor": "apple"
+}

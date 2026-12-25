@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.skeuoproxy.core</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/libexec/skeuoproxy-core</string>
+		<string>--config</string>
+		<string>/var/mobile/Library/Preferences/com.skeuoproxy.config.json</string>
+		<string>--listen-control</string>
+		<string>127.0.0.1:19090</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>StandardOutPath</key>
+	<string>/var/log/skeuoproxy-core.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/skeuoproxy-core.err</string>
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+</dict>
+</plist>
