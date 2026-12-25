@@ -2,6 +2,7 @@
 name = "skeuoproxy-core"
 version = "1.0.0"
 edition = "2021"
+license = "LicenseRef-MITNC-1.0"
 description = "Lightweight proxy daemon for jailbroken iOS 6 (ARMv7): VLESS, Reality, Shadowsocks, ShadowsocksR"
 
 [profile.release]

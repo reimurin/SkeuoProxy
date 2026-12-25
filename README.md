@@ -1,8 +1,10 @@
 # SkeuoProxy (iOS 6 Jailbreak)
 
+**简体中文** | [English](README_EN.md)
+
 面向**越狱 iOS 6**（32 位 `armv7`，已在 iPad mini 1 / iOS 6.1.3 真机验证）的原生拟物风代理桌面应用（`.deb`）。
 
-- **UI 层**：纯原生 **Objective-C + UIKit**（iOS 6.0+），还原经典 iOS 6 拟物视觉风格（对称圆角玻璃高光图标、亚麻布/条纹质感、金属电源键），自适应 iPhone（3.5"/4"）与 iPad（`@1x` / `@2x`）。
+- **UI 层**：纯原生 **Objective-C + UIKit**（iOS 6.0+），还原经典 iOS 6 拟物视觉风格（像素级对称圆角玻璃高光图标、亚麻布/条纹质感、金属电源键），自适应 iPhone（3.5"/4"）与 iPad（`@1x` / `@2x`）。
 - **核心层**：**纯 Rust** 交叉编译轻量守护进程 `skeuoproxy-core`（无 OpenSSL/ring 依赖，二进制约 `644 KB`，完整 `.deb` 约 `401 KB`），适合 256MB–512MB 内存的老设备。
 - **支持协议**：
   1. **VLESS**（TCP）
@@ -18,6 +20,17 @@
   - 通过 `SCPreferences`（`dlopen`/`dlsym`）连接时自动开启系统 HTTP 代理，断开/卸载自动关闭
   - 设置页支持在 **链路真实延迟**（经本地代理访问自定义测速 URL，默认 `http://www.gstatic.com/generate_204`）与 **TCP RTT** 之间切换
 
+## 下载与安装
+
+前往本仓库 **[Releases](../../releases)** 下载最新打包好的 `com.skeuoproxy.app_2.1.3_iphoneos-arm.deb`（基于纯地区/IP 默认规则构建），通过 SSH / iFile / Filza 安装即可：
+
+```bash
+dpkg -i com.skeuoproxy.app_2.1.3_iphoneos-arm.deb
+killall SpringBoard
+```
+
+详细说明见 [docs/INSTALL_DEB.md](docs/INSTALL_DEB.md)。
+
 ## UI 预览
 
 | 首页 | 节点列表 |
@@ -29,7 +42,9 @@
 ```text
 SkeuoProxy/
 ├── Makefile                    # 构建与打包入口
-├── LICENSE                     # MIT License
+├── LICENSE                     # MIT + NO CLAUDE License (MITNC-1.0)
+├── README.md                   # 中文说明（默认）
+├── README_EN.md                # English README
 ├── core/                       # Rust 代理内核 + iOS 6 C 兼容垫片
 │   ├── Cargo.toml
 │   ├── assets/
@@ -77,8 +92,6 @@ python3 scripts/generate_assets.py
 - `quirc` 源码（`lib/` 目录）
 - `dpkg-deb`
 
-安装到越狱设备方式见 [docs/INSTALL_DEB.md](docs/INSTALL_DEB.md)。
-
 ## 已知限制与说明
 
 - **iOS 6 Safari TLS 版本**：iOS 6 自带 Safari 最高仅支持 **TLS 1.2**，仅接受 TLS 1.3 的现代网站在 Safari 中仍无法直接打开，可通过「设置 → 链路真实延迟」或 HTTP 页面验证代理连通性。
@@ -88,4 +101,4 @@ python3 scripts/generate_assets.py
 
 ## License
 
-[MIT](LICENSE)
+本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**（`SPDX-License-Identifier: LicenseRef-MITNC-1.0`）：除 Anthropic / Claude 等排除方外，所有人均可自由使用、修改、分发与商用。注意该协议属于 Source-Available 许可证（非 OSI 定义的严格开源协议）。
